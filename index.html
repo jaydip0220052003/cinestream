@@ -65,5 +65,46 @@ const API_URL = "https://cinestream-api.ai-thunder.workers.dev/";
       <p>Your video library is being prepared.</p>
     </div>
   </main>
+<script>
+(async function () {
+  const status = document.createElement("p");
+  status.id = "cinestream-login-status";
+  status.textContent = "Checking Telegram access...";
+  status.style.cssText =
+    "padding:15px;text-align:center;color:white;";
+  document.body.appendChild(status);
+
+  if (!window.Telegram?.WebApp?.initData) {
+    status.textContent = "Please open CineStream inside Telegram.";
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      API_URL + "/auth",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          initData: window.Telegram.WebApp.initData
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    status.textContent = response.ok
+      ? "Welcome to CineStream, " + result.user.first_name + "! 🎬"
+      : result.error || "Access denied.";
+  } catch (error) {
+    status.textContent = "Connection error. Please try again.";
+  }
+})();
+</script>
+</body>
+</html>
+
 </body>
 </html>
