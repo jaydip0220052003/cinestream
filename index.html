@@ -40,10 +40,9 @@
       color: #aaa;
     }
   </style>
-  <script src="https://telegram.org/js/telegram-web-app.js">
-  </script>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script>
-const API_URL = "https://cinestream-api.ai-thunder.workers.dev/";
+    const API_URL = "https://cinestream-api.ai-thunder.workers.dev";
   </script>
 </head>
 <body>
@@ -67,6 +66,8 @@ const API_URL = "https://cinestream-api.ai-thunder.workers.dev/";
   </main>
 <script>
 (async function () {
+  window.Telegram?.WebApp?.ready();
+
   const status = document.createElement("p");
   status.id = "cinestream-login-status";
   status.textContent = "Checking Telegram access...";
